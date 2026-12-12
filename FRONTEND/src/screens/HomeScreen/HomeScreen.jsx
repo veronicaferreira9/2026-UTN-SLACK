@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import useRequest from '../../Hooks/use.Request'
-import { getAllWorkspaces } from '../../service/workspaceservice'
+import { getAllWorkspaces } from '../../service/workspaceService.js'
 import {Link} from 'react-router'
 import WorkspaceList from '../../Components/WorkspaceList/WorkspaceList'
 

@@ -1,6 +1,6 @@
 import useRequest from './use.Request'
 import { useEffect } from 'react'
-import { getAllWorkspaces } from '../service/workspaceservice'
+import { getAllWorkspaces } from '../service/workspaceService'
 
 
 
