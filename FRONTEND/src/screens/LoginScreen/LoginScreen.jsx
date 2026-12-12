@@ -1,83 +1,81 @@
-import React, { useState } from 'react'
+
+import React, { useEffect } from 'react'
+import { useNavigate } from 'react-router'
 import useForm from '../../Hooks/useForm'
 import { login } from '../../service/authService'
+import useRequest from '../../Hooks/use.Request'
 
-function LoginScreen() {
-    
+function LoginScreen(){
+
+    const {loading, response, error, sendRequest} = useRequest()
     const initial_state = {email: '', password: ''}
     const {formState, handleChangeInput} = useForm(initial_state)
 
+    const navigate = useNavigate()
 
-  
-
-    /* Cuando consultemos tendremos este estado que estara guardando como se hace esa consulta (En que estado esta) */
-    const [apiResponse, setApiResponse] = useState({response: null, error: null, loading: false})
-
-    async function handleSubmit (event){
+    async function handleSubmit(event){
         event.preventDefault()
+        sendRequest(
+            () => login(formState.email, formState.password)
+        )
         console.log('Usuario intenta iniciar sesion', formState)
-        login(formState.email, formState.password)
-
-
-
-        try{
-            setApiResponse({loading: true, error: null, response: null})
-            const response = await login(formState.email, formState.password)
-            setApiResponse({loading: false, error: null, response: response})
-        }
-        catch (error){
-            //Si hubo fallo guardamos en el estado el mensaje de fallo
-            setApiResponse({loading: false, error: error.message, response: null})
-        }
     }
 
+    console.log('[Estado de la consulta de login]:', {loading, response, error})
 
+    useEffect(
+        () => {
+            if(response && response.data){
+                localStorage.setItem('auth_token', response.data.auth_token)
+                navigate('/')
+            }
+        },
+        [response]
+    )
 
-    console.log('[Estado de la consulta de login]:',apiResponse)
-
-    
-    
     return (
         <div>
             <h1>Inciar sesion</h1>
             <form onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="email">Email:</label>
-                    <input 
-                        name='email' 
-                        id='email' 
-                        type='email' 
-                        value={formState.email} 
-                        onChange={handleChangeInput} 
+                    <input
+                        name='email'
+                        id='email'
+                        type='email'
+                        value={formState.email}
+                        onChange={handleChangeInput}
                     />
                 </div>
+
                 <div>
                     <label htmlFor="password">Password:</label>
-                    <input 
-                        name='password' 
-                        id='password' 
-                        type='password' 
-                        value={formState.password} 
-                        onChange={handleChangeInput} 
+                    <input
+                        name='password'
+                        id='password'
+                        type='password'
+                        value={formState.password}
+                        onChange={handleChangeInput}
                     />
                 </div>
+
                 {
-                    apiResponse.error 
-                    && 
-                    !apiResponse.loading 
-                    && 
-                    <span style={{color: 'red'}}>{apiResponse.error}</span>
+                    error
+                    &&
+                    !loading
+                    &&
+                    <span style={{color: 'red'}}>{error}</span>
                 }
 
                 {
-                    apiResponse.loading
-                    ? <button type='submit' disabled={true} >Cargando...</button>
+                    loading
+                    ? <button type='submit' disabled={true}>Cargando...</button>
                     : <button type='submit'>Iniciar sesion</button>
                 }
-                
 
                 {
-                    apiResponse.response && !apiResponse.loading && <span style={{color: 'greenyellow'}}>Inicio de sesion exitoso</span>
+                    response && !loading &&
+                    <span style={{color: 'greenyellow'}}>Inicio de sesion exitoso</span>
                 }
             </form>
         </div>
@@ -85,4 +83,5 @@ function LoginScreen() {
 }
 
 export default LoginScreen
+
 
