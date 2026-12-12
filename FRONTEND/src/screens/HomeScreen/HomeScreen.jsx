@@ -3,7 +3,7 @@ import useRequest from '../../Hooks/use.Request'
 import { getAllWorkspaces } from '../../service/workspaceservice'
 import { Link } from 'react-router'
 import WorkspaceList from '../../Components/WorkspaceList/WorkspaceList'
-function   HomeScreen() {
+function  HomeScreen() {
 
 
 return (
