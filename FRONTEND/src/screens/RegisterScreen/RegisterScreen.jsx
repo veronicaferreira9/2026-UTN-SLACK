@@ -34,7 +34,7 @@ function RegisterScreen() {
         error={!loading ? error : null}
         success={
           !loading && response
-            ? response.message || 'Registro exitoso. Revisá tu correo electrónico.'
+            ? 'Registro exitoso, revisá tu correo electrónico para verificar la cuenta.'
             : null
         }
         submitLabel="Registrarse"
