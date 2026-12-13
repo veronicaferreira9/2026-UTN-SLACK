@@ -178,6 +178,60 @@ const auth_token = jwt.sign(
 
 
 /*
+Reenvio del correo de verificacion:
+recibe el email por parametro, crea un token nuevo y envia el mail.
+*/
+export async function resendEmailVerification (request, response){
+    const {email} = request.params
+
+    if(!email || !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))){
+        throw new ServerError('Email is incorrect', 400)
+    }
+
+    const user_found = await user_repository.getByEmail(email)
+
+    if(!user_found){
+        throw new ServerError('Usuario no encontrado', 404)
+    }
+
+    if(!user_found.activo){
+        throw new ServerError('Usuario esta desactivado de la plataforma, contactate con soporte si consideras que esto es un error', 403)
+    }
+
+    if(user_found.email_verificado){
+        throw new ServerError('Ya estas verificado', 400)
+    }
+
+    const verify_email_token = jwt.sign(
+        {
+            email: user_found.email
+        },
+        ENVIRONMENT.JWT_SECRET_KEY,
+        {
+            expiresIn: '7d'
+        }
+    )
+
+    const verification_url = `${ENVIRONMENT.URL_FRONTEND}/verify-email?verification_token=${verify_email_token}`
+
+    await mailer_transporter.sendMail(
+        {
+            to: user_found.email,
+            from: ENVIRONMENT.GMAIL_USER,
+            subject: "Verificá tu cuenta en Slack",
+            html: buildVerifyEmailTemplate(verification_url)
+        }
+    )
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message: 'Email de verificacion reenviado'
+    })
+}
+
+
+/*
 Compatibilidad con links de verificacion viejos:
 antes el correo apuntaba a /api/auth/verify-email/:token.
 Ahora redirigimos ese token a la pantalla del frontend.
