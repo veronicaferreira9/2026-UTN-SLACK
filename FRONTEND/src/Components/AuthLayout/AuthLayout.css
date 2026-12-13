@@ -1,0 +1,165 @@
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+}
+
+/* Panel de marca */
+.auth-layout__brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 56px 48px;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: var(--color-brand);
+  background-image: radial-gradient(
+      circle at 15% 20%,
+      rgba(255, 255, 255, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(255, 255, 255, 0.1),
+      transparent 50%
+    );
+}
+
+.auth-layout__brand::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -160px;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-layout__logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.auth-layout__brand-title {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.auth-layout__brand-text {
+  max-width: 34ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Panel del formulario */
+.auth-layout__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px calc(40px + env(safe-area-inset-bottom));
+}
+
+.auth-layout__card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Tablet: una columna con banner superior */
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .auth-layout__brand {
+    gap: 10px;
+    padding: 28px 24px;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .auth-layout__brand-title {
+    max-width: none;
+    font-size: 24px;
+  }
+
+  .auth-layout__brand-text {
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .auth-layout__panel {
+    padding: 32px 20px calc(48px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Móvil: tarjeta a ancho completo, estilo Slack */
+@media (max-width: 640px) {
+  .auth-layout__brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 0;
+  }
+
+  .auth-layout__brand-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .auth-layout__brand-text {
+    display: none;
+  }
+
+  .auth-layout__panel {
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .auth-layout__card {
+    max-width: none;
+    min-height: 100%;
+    padding: 28px 20px calc(40px + env(safe-area-inset-bottom));
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 380px) {
+  .auth-layout__logo {
+    font-size: 26px;
+  }
+
+  .auth-layout__brand-title {
+    font-size: 13px;
+  }
+
+  .auth-layout__card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

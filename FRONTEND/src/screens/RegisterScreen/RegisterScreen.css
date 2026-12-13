@@ -1,0 +1,7 @@
+/* Ajustes propios de la pantalla de registro.
+   La estructura y los estilos reutilizables viven en
+   Components/AuthLayout, Components/Form y Components/FormField. */
+
+.register-screen .auth-layout__card {
+  max-width: 460px;
+}

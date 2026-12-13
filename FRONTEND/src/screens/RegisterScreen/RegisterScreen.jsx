@@ -1,8 +1,11 @@
-
 import React from 'react'
 import useForm from '../../Hooks/useForm'
 import useRequest from '../../Hooks/use.Request'
 import { register } from '../../service/authService'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
+import Form from '../../Components/Form/Form'
+import FormField from '../../Components/FormField/FormField'
+import './RegisterScreen.css'
 
 function RegisterScreen() {
   const initial_state = { name: '', email: '', password: '' }
@@ -18,58 +21,53 @@ function RegisterScreen() {
   }
 
   return (
-    <div>
-      <h1>Registro de usuario</h1>
+    <AuthLayout
+      className="register-screen"
+      brandTitle="Tu equipo, tu espacio de trabajo."
+      brandText="Creá tu cuenta y empezá a organizar conversaciones, compartir archivos y mantener a todos en sintonía."
+    >
+      <Form
+        title="Registrate en Slack"
+        subtitle="Completá tus datos para crear tu cuenta."
+        onSubmit={handleSubmit}
+        loading={loading}
+        error={!loading ? error : null}
+        success={
+          !loading && response
+            ? response.message || 'Registro exitoso. Revisá tu correo electrónico.'
+            : null
+        }
+        submitLabel="Registrarse"
+        loadingText="Cargando..."
+      >
+        <FormField
+          label="Nombre"
+          name="name"
+          type="text"
+          value={formState.name}
+          onChange={handleChangeInput}
+          autoComplete="name"
+        />
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="name">Nombre:</label>
-          <input
-            name="name"
-            id="name"
-            type="text"
-            value={formState.name}
-            onChange={handleChangeInput}
-          />
-        </div>
+        <FormField
+          label="Email"
+          name="email"
+          type="email"
+          value={formState.email}
+          onChange={handleChangeInput}
+          autoComplete="email"
+        />
 
-        <div>
-          <label htmlFor="email">Email:</label>
-          <input
-            name="email"
-            id="email"
-            type="email"
-            value={formState.email}
-            onChange={handleChangeInput}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password">Password:</label>
-          <input
-            name="password"
-            id="password"
-            type="password"
-            value={formState.password}
-            onChange={handleChangeInput}
-          />
-        </div>
-
-        {error && !loading && (
-          <span style={{ color: 'red' }}>{error}</span>
-        )}
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Cargando...' : 'Registrarse'}
-        </button>
-
-        {response && !loading && (
-          <span style={{ color: 'green' }}>
-            Registro exitoso. Revisá tu correo electrónico.
-          </span>
-        )}
-      </form>
-    </div>
+        <FormField
+          label="Password"
+          name="password"
+          type="password"
+          value={formState.password}
+          onChange={handleChangeInput}
+          autoComplete="new-password"
+        />
+      </Form>
+    </AuthLayout>
   )
 }
 
