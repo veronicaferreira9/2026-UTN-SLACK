@@ -4,6 +4,7 @@ import HomeScreen from './screens/HomeScreen/HomeScreen'
 import LoginScreen from './screens/LoginScreen/LoginScreen'
 import RegisterScreen from './screens/RegisterScreen/RegisterScreen'
 import VerifyEmailScreen from './screens/VerifyEmailScreen/VerifyEmailScreen'
+import ResendEmailVerificationScreen from './screens/ResendEmailVerificationScreen/ResendEmailVerificationScreen'
 import AuthMiddleware from './Middlewares/Auth.Middleware.jsx'
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
       <Route path='/login' element={<LoginScreen/>}/>
       <Route path='/register' element={<RegisterScreen/>} />
       <Route path='/verify-email' element={<VerifyEmailScreen/>} />
+      <Route path='/resend-email-verification' element={<ResendEmailVerificationScreen/>} />
     </Routes>
   )
 }

@@ -68,6 +68,11 @@ function LoginScreen() {
           onChange={handleChangeInput}
           autoComplete="current-password"
         />
+
+        <p className="login-screen__resend">
+          ¿No recibiste el correo de verificación?{' '}
+          <Link to="/resend-email-verification">Reenviarlo</Link>
+        </p>
       </Form>
 
       <p className="login-screen__footer">
