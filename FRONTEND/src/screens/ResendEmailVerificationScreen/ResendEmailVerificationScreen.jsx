@@ -32,11 +32,7 @@ function ResendEmailVerificationScreen() {
         onSubmit={handleSubmit}
         loading={loading}
         error={!loading ? error : null}
-        success={
-          !loading && response
-            ? 'Te enviamos un nuevo correo de verificación. Revisá tu bandeja de entrada.'
-            : null
-        }
+        success={!loading && response ? response.message : null}
         submitLabel="Reenviar correo"
         loadingText="Enviando..."
       >

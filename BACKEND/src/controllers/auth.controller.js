@@ -184,22 +184,24 @@ recibe el email por parametro, crea un token nuevo y envia el mail.
 export async function resendEmailVerification (request, response){
     const {email} = request.params
 
+    /*
+    Respondemos siempre lo mismo para no revelar si el email existe,
+    esta verificado o esta desactivado.
+    */
+    const generic_response = {
+        ok: true,
+        status: 200,
+        message: 'Se enviará un mail con los datos para verificar en caso de que esta cuenta sea real'
+    }
+
     if(!email || !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))){
-        throw new ServerError('Email is incorrect', 400)
+        return response.status(200).send(generic_response)
     }
 
     const user_found = await user_repository.getByEmail(email)
 
-    if(!user_found){
-        throw new ServerError('Usuario no encontrado', 404)
-    }
-
-    if(!user_found.activo){
-        throw new ServerError('Usuario esta desactivado de la plataforma, contactate con soporte si consideras que esto es un error', 403)
-    }
-
-    if(user_found.email_verificado){
-        throw new ServerError('Ya estas verificado', 400)
+    if(!user_found || !user_found.activo || user_found.email_verificado){
+        return response.status(200).send(generic_response)
     }
 
     const verify_email_token = jwt.sign(
@@ -223,11 +225,7 @@ export async function resendEmailVerification (request, response){
         }
     )
 
-    return response.status(200).send({
-        ok: true,
-        status: 200,
-        message: 'Email de verificacion reenviado'
-    })
+    return response.status(200).send(generic_response)
 }
 
 
