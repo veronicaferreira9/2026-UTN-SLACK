@@ -1,87 +1,80 @@
-
 import React, { useEffect } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import useForm from '../../Hooks/useForm'
-import { login } from '../../service/authService'
 import useRequest from '../../Hooks/use.Request'
+import { login } from '../../service/authService'
+import AuthLayout from '../../Components/AuthLayout/AuthLayout'
+import Form from '../../Components/Form/Form'
+import FormField from '../../Components/FormField/FormField'
+import './LoginScreen.css'
 
-function LoginScreen(){
+function LoginScreen() {
+  const { loading, response, error, sendRequest } = useRequest()
+  const initial_state = { email: '', password: '' }
+  const { formState, handleChangeInput } = useForm(initial_state)
+  const navigate = useNavigate()
 
-    const {loading, response, error, sendRequest} = useRequest()
-    const initial_state = {email: '', password: ''}
-    const {formState, handleChangeInput} = useForm(initial_state)
-
-    const navigate = useNavigate()
-
-    async function handleSubmit(event){
-        event.preventDefault()
-        sendRequest(
-            () => login(formState.email, formState.password)
-        )
-        console.log('Usuario intenta iniciar sesion', formState)
-    }
-
-    console.log('[Estado de la consulta de login]:', {loading, response, error})
-
-    useEffect(
-        () => {
-            if(response && response.data){
-                localStorage.setItem('auth_token', response.data.auth_token)
-                navigate('/')
-            }
-        },
-        [response]
+  async function handleSubmit(event) {
+    event.preventDefault()
+    sendRequest(
+      () => login(formState.email, formState.password)
     )
+  }
 
-    return (
-        <div>
-            <h1>Inciar sesion</h1>
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="email">Email:</label>
-                    <input
-                        name='email'
-                        id='email'
-                        type='email'
-                        value={formState.email}
-                        onChange={handleChangeInput}
-                    />
-                </div>
+  useEffect(
+    () => {
+      if (response && response.data) {
+        localStorage.setItem('auth_token', response.data.auth_token)
+        navigate('/')
+      }
+    },
+    [response, navigate]
+  )
 
-                <div>
-                    <label htmlFor="password">Password:</label>
-                    <input
-                        name='password'
-                        id='password'
-                        type='password'
-                        value={formState.password}
-                        onChange={handleChangeInput}
-                    />
-                </div>
+  return (
+    <AuthLayout
+      className="login-screen"
+      brandTitle="Tu equipo, tu espacio de trabajo."
+      brandText="Iniciá sesión para volver a tus conversaciones, canales y mensajes."
+    >
+      <Form
+        title="Iniciá sesión en Slack"
+        subtitle="Ingresá con tu email y contraseña para continuar."
+        onSubmit={handleSubmit}
+        loading={loading}
+        error={!loading ? error : null}
+        success={
+          !loading && response
+            ? 'Inicio de sesión exitoso'
+            : null
+        }
+        submitLabel="Iniciar sesión"
+        loadingText="Cargando..."
+      >
+        <FormField
+          label="Email"
+          name="email"
+          type="email"
+          value={formState.email}
+          onChange={handleChangeInput}
+          autoComplete="email"
+        />
 
-                {
-                    error
-                    &&
-                    !loading
-                    &&
-                    <span style={{color: 'red'}}>{error}</span>
-                }
+        <FormField
+          label="Password"
+          name="password"
+          type="password"
+          value={formState.password}
+          onChange={handleChangeInput}
+          autoComplete="current-password"
+        />
+      </Form>
 
-                {
-                    loading
-                    ? <button type='submit' disabled={true}>Cargando...</button>
-                    : <button type='submit'>Iniciar sesion</button>
-                }
-
-                {
-                    response && !loading &&
-                    <span style={{color: 'greenyellow'}}>Inicio de sesion exitoso</span>
-                }
-            </form>
-        </div>
-    )
+      <p className="login-screen__footer">
+        ¿No tenés cuenta? <Link to="/register">Registrate</Link>
+      </p>
+    </AuthLayout>
+  )
 }
 
 export default LoginScreen
-
-
