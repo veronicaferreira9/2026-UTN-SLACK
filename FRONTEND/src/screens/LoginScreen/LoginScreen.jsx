@@ -69,6 +69,10 @@ function LoginScreen() {
           autoComplete="current-password"
         />
 
+        <p className="login-screen__forgot">
+          <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
+        </p>
+
         <p className="login-screen__resend">
           ¿No recibiste el correo de verificación?{' '}
           <Link to="/resend-email-verification">Reenviarlo</Link>

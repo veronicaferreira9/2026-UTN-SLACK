@@ -6,6 +6,7 @@
   max-width: 460px;
 }
 
+.login-screen__forgot,
 .login-screen__resend {
   margin: 0;
   font-size: 13px;
@@ -14,16 +15,23 @@
   text-align: right;
 }
 
+.login-screen__forgot {
+  margin-top: -6px;
+}
+
+.login-screen__forgot a,
 .login-screen__resend a {
   color: var(--color-brand);
   font-weight: 700;
   text-decoration: none;
 }
 
+.login-screen__forgot a:hover,
 .login-screen__resend a:hover {
   text-decoration: underline;
 }
 
+.login-screen__forgot a:focus-visible,
 .login-screen__resend a:focus-visible {
   outline: none;
   border-radius: var(--radius-sm);

@@ -31,6 +31,28 @@ export async function login(request, response) {
     })
 }
 
+export async function forgotPassword(request, response) {
+    const { message } = await auth_service.forgotPassword(request.body?.email)
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message
+    })
+}
+
+export async function resetPassword(request, response) {
+    const { reset_token, password } = request.body || {}
+
+    const { message } = await auth_service.resetPassword(reset_token, password)
+
+    return response.status(200).send({
+        ok: true,
+        status: 200,
+        message
+    })
+}
+
 export async function resendEmailVerification(request, response) {
     const { message } = await auth_service.resendVerificationEmail(request.params.email)
 
