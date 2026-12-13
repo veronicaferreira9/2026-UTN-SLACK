@@ -5,6 +5,7 @@ import ServerError from "../utils/error.utils.js"
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import mailer_transporter from "../config/mailer.config.js"
+import { buildVerifyEmailTemplate } from "../utils/email-templates.util.js"
 
 /* 
 Para enviar en una request HTTP info a una API usamos el body
@@ -61,22 +62,14 @@ export async function register(request, response) {
         }
     )
 
+    const verification_url = `${ENVIRONMENT.URL_FRONTEND}/verify-email?verification_token=${verify_email_token}`
 
-
-await mailer_transporter.sendMail(
+    await mailer_transporter.sendMail(
         {
             to: email,
             from: ENVIRONMENT.GMAIL_USER,
-            subject: "Verifica tu cuenta",
-            html: `
-                <body>
-                    <h1>Bienvenido a nuestra plataforma</h1>
-                    <p>Necesitamos verificar este correo electronico</p>
-                    <a href='${ENVIRONMENT.URL_BACKEND}/api/auth/verify-email/${verify_email_token}'>
-                    Click aqui para verifcar tu cuenta
-                    </a>
-                </body>
-            `
+            subject: "Verificá tu cuenta en Slack",
+            html: buildVerifyEmailTemplate(verification_url)
         }
     )
 
@@ -184,13 +177,52 @@ const auth_token = jwt.sign(
 
 
 
-export async function verifyEmail (request, response){
+/*
+Compatibilidad con links de verificacion viejos:
+antes el correo apuntaba a /api/auth/verify-email/:token.
+Ahora redirigimos ese token a la pantalla del frontend.
+*/
+export function redirectVerifyEmail (request, response){
     const {verify_email_token} = request.params
-    //Verificar el token
-    const {email} = jwt.verify(
-        verify_email_token,
-        ENVIRONMENT.JWT_SECRET_KEY
+    return response.redirect(
+        `${ENVIRONMENT.URL_FRONTEND}/verify-email?verification_token=${encodeURIComponent(verify_email_token)}`
     )
+}
+
+
+export async function verifyEmail (request, response){
+    const {verification_token} = request.query
+
+    /*
+    Si el endpoint se abre desde un navegador (por ejemplo, un link viejo del correo),
+    redirigimos a la pantalla del frontend. Las llamadas fetch del frontend no envian
+    "text/html" en el header Accept, por lo que siguen recibiendo el JSON.
+    */
+    if((request.headers.accept || '').includes('text/html')){
+        const query_string = verification_token
+            ? `?verification_token=${encodeURIComponent(verification_token)}`
+            : ''
+
+        return response.redirect(
+            `${ENVIRONMENT.URL_FRONTEND}/verify-email${query_string}`
+        )
+    }
+
+    if(!verification_token){
+        throw new ServerError('El token de verificacion es requerido', 400)
+    }
+
+    //Verificar el token
+    let email
+    try {
+        ({email} = jwt.verify(
+            verification_token,
+            ENVIRONMENT.JWT_SECRET_KEY
+        ))
+    }
+    catch(error){
+        throw new ServerError('El token de verificacion es invalido o expiro', 400)
+    }
 
     const user_found = await user_repository.getByEmail(email)
 

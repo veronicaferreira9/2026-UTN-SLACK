@@ -1,5 +1,5 @@
 import express from 'express'
-import { login, register, verifyEmail } from '../controllers/auth.controller.js'
+import { login, redirectVerifyEmail, register, verifyEmail } from '../controllers/auth.controller.js'
 
 const auth_router = express.Router()
 
@@ -13,6 +13,9 @@ Cuando un usuario inicia sesion debemos crear de alguna forma la sesion
 */
 auth_router.post('/login', login)
 
-auth_router.get('/verify-email/:verify_email_token',  verifyEmail)
+auth_router.get('/verify-email', verifyEmail)
+
+// Compatibilidad con links viejos que traian el token en la ruta
+auth_router.get('/verify-email/:verify_email_token', redirectVerifyEmail)
 
 export default auth_router
