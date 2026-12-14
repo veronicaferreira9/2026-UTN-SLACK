@@ -5,7 +5,8 @@ class MemberRepository {
         return await Member.create({
             fk_id_usuario: userId,
             fk_id_espacio_trabajo: workspaceId,
-            rol: role
+            rol: role,
+            active: true
         })
     }
 
@@ -54,12 +55,55 @@ console.log(result)
         )
     }
 
+    /* 
+    Traer todas las membresias de varios espacios de trabajo en una sola consulta
+    (se usa para armar la lista de workspaces con sus miembros)
+
+    formato:
+        {
+            member_id,
+            member_nombre,
+            member_rol,
+            workspace_id
+        }
+    */
+    async getMembershipsByWorkspaceIds(workspace_ids) {
+        const result = await Member
+            .find({ fk_id_espacio_trabajo: { $in: workspace_ids } })
+            .select('rol fk_id_usuario fk_id_espacio_trabajo')
+            .populate('fk_id_usuario', 'nombre email')
+
+        return result.map(
+            membership => {
+                return {
+                    member_id: membership._id,
+                    member_nombre: membership.fk_id_usuario?.nombre ?? null,
+                    member_email: membership.fk_id_usuario?.email ?? null,
+                    member_rol: membership.rol,
+                    workspace_id: membership.fk_id_espacio_trabajo
+                }
+            }
+        )
+    }
+
     //Traer todos miembros de un espacio de trabajo
     async getAllMembershipsByWorkspaceId(workspace_id){
         const result = await Member
         .find({fk_id_espacio_trabajo: workspace_id})
+        .select('rol fk_id_usuario fecha_creacion')
         .populate('fk_id_usuario', 'nombre email')
-        console.log(result)
+
+        return result.map(
+            membership => {
+                return {
+                    member_id: membership._id,
+                    member_nombre: membership.fk_id_usuario?.nombre ?? null,
+                    member_email: membership.fk_id_usuario?.email ?? null,
+                    member_rol: membership.rol,
+                    member_fecha_creacion: membership.fecha_creacion
+                }
+            }
+        )
     }
 
     async getMembershipByUserAndWorkspace (user_id, workspace_id){

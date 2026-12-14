@@ -1,6 +1,7 @@
 import React from 'react'
 import { Route, Routes } from 'react-router'
 import HomeScreen from './screens/HomeScreen/HomeScreen'
+import WorkspaceScreen from './screens/WorkspaceScreen/WorkspaceScreen'
 import LoginScreen from './screens/LoginScreen/LoginScreen'
 import RegisterScreen from './screens/RegisterScreen/RegisterScreen'
 import VerifyEmailScreen from './screens/VerifyEmailScreen/VerifyEmailScreen'
@@ -17,6 +18,8 @@ const App = () => {
       <Route path='/' element={<HomeScreen/>}/>
 
       <Route path='/Home' element={<HomeScreen/>}/>
+
+      <Route path='/workspace/:workspace_id' element={<WorkspaceScreen/>}/>
 
       </Route>
 
@@ -36,3 +39,4 @@ const App = () => {
 
 
 export default App
+

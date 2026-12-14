@@ -1,0 +1,244 @@
+/* Lista de espacios de trabajo estilo Slack.
+   Cada fila: logo del workspace, nombre, stack de iniciales de miembros y flecha. */
+
+.workspace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.workspace-list__item:hover {
+  background-color: var(--color-brand-soft);
+}
+
+.workspace-list__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.workspace-list__logo {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 1px rgba(29, 28, 29, 0.08);
+}
+
+.workspace-list__info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workspace-list__name {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-list__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.workspace-list__avatars {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.workspace-list__avatar {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  border: 2px solid var(--color-surface);
+  border-radius: 6px;
+}
+
+.workspace-list__avatar + .workspace-list__avatar {
+  margin-left: -6px;
+}
+
+.workspace-list__members {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-list__arrow {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.workspace-list__item:hover .workspace-list__arrow {
+  color: var(--color-brand);
+  transform: translateX(2px);
+}
+
+/* Estados: cargando, error y lista vacía */
+
+.workspace-list__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workspace-list__skeleton-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.workspace-list__skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+.workspace-list__skeleton-logo {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background-color: #eeeaf1;
+  border-radius: var(--radius-md);
+  animation: workspace-list-pulse 1.4s ease-in-out infinite;
+}
+
+.workspace-list__skeleton-lines {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workspace-list__skeleton-line {
+  height: 10px;
+  background-color: #eeeaf1;
+  border-radius: 999px;
+  animation: workspace-list-pulse 1.4s ease-in-out infinite;
+}
+
+.workspace-list__skeleton-line--title {
+  width: 45%;
+}
+
+.workspace-list__skeleton-line--meta {
+  width: 28%;
+}
+
+@keyframes workspace-list-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.workspace-list__feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+}
+
+.workspace-list__feedback-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+
+.workspace-list__retry {
+  height: 36px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-brand);
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.workspace-list__retry:hover {
+  background-color: var(--color-brand-soft);
+  border-color: var(--color-brand);
+}
+
+.workspace-list__retry:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.workspace-list__empty {
+  margin: 0;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-list__skeleton-logo,
+  .workspace-list__skeleton-line {
+    animation: none;
+  }
+
+  .workspace-list__arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-list__item {
+    padding: 10px 8px;
+  }
+
+  .workspace-list__logo {
+    width: 40px;
+    height: 40px;
+  }
+}

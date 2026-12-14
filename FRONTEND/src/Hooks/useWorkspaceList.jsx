@@ -23,8 +23,6 @@ function useWorkspaceList() {
         )
     }
 
-    console.log(response, error, loading)
-
     return {
         workspaces_response: response,
         workspaces_error: error,
