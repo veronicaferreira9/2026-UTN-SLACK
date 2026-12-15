@@ -41,8 +41,13 @@ class MemberRepository {
             'fk_id_espacio_trabajo',
             'nombre fecha_creacion'
         )
-console.log(result)
-        return result.map(
+
+        return result
+        .filter(
+            //Una membresia puede apuntar a un workspace eliminado: la ignoramos
+            membership => membership.fk_id_espacio_trabajo
+        )
+        .map(
             membership => {
                 return {
                     member_id: membership._id,

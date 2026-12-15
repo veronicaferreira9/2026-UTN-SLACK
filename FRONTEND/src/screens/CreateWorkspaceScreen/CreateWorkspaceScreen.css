@@ -1,0 +1,31 @@
+/* Ajustes propios de la pantalla de creación de espacios de trabajo.
+   La estructura y los estilos reutilizables viven en
+   Components/AuthLayout, Components/Form y Components/FormField. */
+
+.create-workspace-screen .auth-layout__card {
+  max-width: 460px;
+}
+
+.create-workspace-screen__back {
+  margin: 24px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.create-workspace-screen__back a {
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.create-workspace-screen__back a:hover {
+  text-decoration: underline;
+}
+
+.create-workspace-screen__back a:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}

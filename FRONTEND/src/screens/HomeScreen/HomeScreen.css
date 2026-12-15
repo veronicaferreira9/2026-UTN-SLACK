@@ -1,12 +1,13 @@
 /* Pantalla de inicio con el selector de espacios de trabajo.
-   Reproduce el panel de Slack: encabezado con tab activa y lista scrolleable. */
+   Títulos de bienvenida + panel estilo Slack con la lista y las acciones. */
 
 .home-screen {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 32px 16px;
+  padding: 40px 16px;
   background-color: var(--color-brand);
   background-image: radial-gradient(
       circle at 15% 20%,
@@ -20,26 +21,56 @@
     );
 }
 
+.home-screen__content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 660px;
+}
+
+.home-screen__page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.home-screen__greeting {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.home-screen__subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.82);
+}
+
 .home-screen__panel {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 660px;
-  max-height: calc(100vh - 64px);
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100vh - 200px);
+  max-height: calc(100dvh - 200px);
   overflow: hidden;
   background-color: var(--color-surface);
   border-radius: 12px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-.home-screen__header {
+.home-screen__panel-header {
   flex: 0 0 auto;
   padding: 0 24px;
   border-bottom: 1px solid var(--color-border);
 }
 
-.home-screen__title {
+.home-screen__panel-title {
   position: relative;
   display: inline-block;
   margin: 0;
@@ -51,7 +82,7 @@
 }
 
 /* Tab activa: línea violeta que se apoya sobre el borde del header */
-.home-screen__title::after {
+.home-screen__panel-title::after {
   content: "";
   position: absolute;
   right: 0;
@@ -76,29 +107,97 @@
   color: var(--color-muted);
 }
 
+.home-screen__footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.home-screen__footer-link {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-info);
+  text-decoration: none;
+}
+
+.home-screen__footer-link:hover {
+  text-decoration: underline;
+}
+
+.home-screen__footer-link:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
+.home-screen__footer-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.home-screen__footer-action {
+  padding: 0;
+  font: inherit;
+  color: var(--color-info);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.home-screen__footer-action:hover {
+  text-decoration: underline;
+}
+
+.home-screen__footer-action:focus-visible {
+  outline: none;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 4px var(--color-brand-ring);
+}
+
 @media (max-width: 640px) {
   .home-screen {
-    display: block;
     padding: 0;
     background-image: none;
   }
 
-  .home-screen__panel {
+  .home-screen__content {
+    gap: 12px;
     max-width: none;
+  }
+
+  .home-screen__page-header {
+    padding: 20px 16px 0;
+  }
+
+  .home-screen__greeting {
+    font-size: 22px;
+  }
+
+  .home-screen__subtitle {
+    font-size: 16px;
+  }
+
+  .home-screen__panel {
     max-height: none;
-    min-height: 100vh;
-    min-height: 100dvh;
     border-radius: 0;
     box-shadow: none;
   }
 
-  .home-screen__header,
-  .home-screen__body {
+  .home-screen__panel-header,
+  .home-screen__body,
+  .home-screen__footer {
     padding-right: 16px;
     padding-left: 16px;
   }
 
-  .home-screen__title {
+  .home-screen__panel-title {
     font-size: 17px;
   }
 }
