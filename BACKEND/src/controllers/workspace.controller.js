@@ -34,6 +34,8 @@ export async function createWorkspace(request, response) {
         request.body
     )
 
+    request.workspace_id = workspace_created._id
+
     return response.status(201).send({
         ok: true,
         status: 201,
